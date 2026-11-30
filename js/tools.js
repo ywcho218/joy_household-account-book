@@ -149,7 +149,7 @@ function openSummary(m,locked){
     var v=r[c[0]], b=+KV.budgets[c[0]]||0;
     h+=sline(c[1],won(v)+(b?" / 예산 "+won(b):""),b&&v>b?"bad":"");
   });
-  h+=sline("옹우한테 보내준 돈",won(r.sendO))+sline("답니한테 보내준 돈",won(r.sendD));
+  h+=sline("옹우한테 보내줄 돈",won(r.sendO))+sline("답니한테 보내줄 돈",won(r.sendD));
   var big=[];VARS.forEach(function(k){S.months[m][k].forEach(function(x){if(!isEx(x)&&(+x.amt||0)>0)big.push({l:x.desc||"(내용 없음)",a:+x.amt})})});
   big.sort(function(a,b){return b.a-a.a});
   if(big.length)h+='<div class="kvsub">큰 지출 TOP 3</div>'+big.slice(0,3).map(function(x){return sline(esc(x.l),won(x.a))}).join("");
