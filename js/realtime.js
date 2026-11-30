@@ -75,6 +75,12 @@ function rtKV(p){
     if(cur===r.key)rtRender();
     return;
   }
+  if(r&&r.household_id===HH&&r.key==="availmemo"){
+    if(kvDirty.availmemo)return;
+    var nm=(r.value&&r.value.notes)||{};
+    if(JSON.stringify(nm)===JSON.stringify(KV.availmemo))return;
+    KV.availmemo=nm;rtRender();return;
+  }
   if(!r||r.household_id!==HH||r.key!=="locks"||kvDirty.locks)return;
   var v=r.value||{};
   if(JSON.stringify(v)===JSON.stringify(KV.locks))return;

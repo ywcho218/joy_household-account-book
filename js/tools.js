@@ -188,7 +188,7 @@ function annualView(){
   var vl=Object.keys(vend).map(function(k){return vend[k]}).sort(function(a,b){return b.s-a.s}).slice(0,10);
   var top=items.slice(0,10).map(function(x){return '<a class="srrow" href="#'+YEAR+'-m'+x.m+'"><span class="srd">'+x.m+'월'+(x.day?" "+esc(x.day):"")+'</span><span class="srs"></span><span class="srl">'+esc(x.l)+'</span><span class="srp"></span><span class="sra">'+won(x.a)+'</span></a>'}).join("");
   var vtop=vl.map(function(v){return '<div class="srrow vrow"><span class="srl">'+esc(v.l)+'</span><span class="srd">'+v.n+'번</span><span class="sra">'+won(v.s)+'</span></div>'}).join("");
-  var baby="";for(var b=12;b>=1;b--){if(S.months[b].baby){baby='<p class="dim" style="margin-top:10px">하꿍이 저축은 '+b+'월(25일 기준)에 '+won(S.months[b].baby)+'이에요.</p>';break}}
+  var baby="";for(var b=12;b>=1;b--){if(hasBaby(b)&&S.months[b].baby){baby='<p class="dim" style="margin-top:10px">하꿍이 저축은 '+b+'월(25일 기준)에 '+won(S.months[b].baby)+'이에요.</p>';break}}
   var ts=tagStats().slice(0,12);
   var tagSec='<section class="card" style="padding:14px;margin-top:14px"><h3 style="margin-bottom:6px">태그별 지출</h3>'+(ts.length?'<div class="srlist">'+ts.map(function(t){
     return '<button type="button" class="srrow vrow tagrow" data-act="tagsearch" data-tag="'+esc(t.t)+'"><span class="srl">#'+esc(t.t)+'</span><span class="srd">'+t.n+'번</span><span class="sra">'+won(t.s)+'</span></button>';

@@ -193,6 +193,12 @@ function boot(){
 main.addEventListener("input",function(e){
   var t=e.target;
   if(!isMonth()){viewInput(t);return}
+  if(t.hasAttribute("data-am")){
+    if(isLocked(YEAR,cur))return;
+    var amk=YEAR+"-"+cur;
+    if(t.value.trim())KV.availmemo[amk]=t.value;else delete KV.availmemo[amk];
+    saveKV("availmemo");return;
+  }
   var top=t.getAttribute("data-top"), f=t.getAttribute("data-f");
   if(t.classList.contains("amt")){
     var raw=t.value, neg=/^\s*[-−–—ㅡ]|[-−–—ㅡ]\s*$/.test(raw);
@@ -307,7 +313,7 @@ function exportJSON(){
     out.months[m]=o;
   }
   /* 연도와 상관없는 데이터(메모·템플릿·예산·잠금·이력)도 같이 담는다 */
-  out.extra={templates:KV.templates,budgets:KV.budgets,memo:KV.memo,locks:KV.locks,history:KV.history,car:KV.car,projects:KV.projects,tax:KV.tax};
+  out.extra={templates:KV.templates,budgets:KV.budgets,memo:KV.memo,locks:KV.locks,history:KV.history,availmemo:KV.availmemo,car:KV.car,projects:KV.projects,tax:KV.tax};
   return JSON.stringify(out);
 }
 function importMonths(obj){
@@ -368,6 +374,7 @@ bkRestore.addEventListener("click",function(){
     ["templates","budgets","memo","locks","history"].forEach(saveKV);
     if(ex.car)carReplaceAll(carNorm(ex.car).records);
     if(ex.projects){KV.projects=projNorm(ex.projects);saveKV("projects")}
+    if(ex.availmemo){KV.availmemo=ex.availmemo||{};saveKV("availmemo")}
     if(ex.tax){KV.tax=taxNorm(ex.tax);saveKV("tax")}
   }
   for(var m=1;m<=12;m++){

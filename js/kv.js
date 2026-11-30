@@ -1,7 +1,7 @@
 "use strict";
 /* 공용 저장소(app_kv), 월 잠금, 반복 항목 템플릿, 예산 설정 */
 /* ---------- 공용 저장소(app_kv): 템플릿·예산·메모 ---------- */
-var KV={templates:{income:[],saving:[],fixed:[]},budgets:{},memo:[],locks:{},history:[],ok:false}, kvDirty={}, kvTimer={};
+var KV={templates:{income:[],saving:[],fixed:[]},budgets:{},memo:[],locks:{},history:[],availmemo:{},ok:false}, kvDirty={}, kvTimer={};
 var LOCK_LS="gagyebu_locks";
 /* 월 잠금: app_kv가 있으면 부부 공용, 없으면 이 기기에만 저장 */
 function isLocked(y,m){return !!KV.locks[y+"-"+m]}
@@ -34,6 +34,7 @@ async function loadKV(){
       else if(x.key==="memo")KV.memo=(x.value&&x.value.notes)||[];
       else if(x.key==="locks")KV.locks=x.value||{};
       else if(x.key==="history")KV.history=(x.value&&x.value.items)||[];
+      else if(x.key==="availmemo")KV.availmemo=(x.value&&x.value.notes)||{};
       else if(x.key==="car")KV.car=carNorm(x.value);
       else if(x.key==="projects")KV.projects=projNorm(x.value);
       else if(x.key==="tax")KV.tax=taxNorm(x.value);
@@ -41,7 +42,7 @@ async function loadKV(){
   }catch(e){KV.ok=false}
   if(!KV.ok){try{KV.locks=JSON.parse(localStorage.getItem(LOCK_LS)||"{}")||{}}catch(e){KV.locks={}}}
 }
-function kvVal(key){return key==="templates"?KV.templates:key==="budgets"?KV.budgets:key==="locks"?KV.locks:key==="history"?{items:KV.history}:key==="car"?{records:KV.car.records}:key==="projects"?{list:KV.projects.list}:key==="tax"?KV.tax:{notes:KV.memo}}
+function kvVal(key){return key==="templates"?KV.templates:key==="budgets"?KV.budgets:key==="locks"?KV.locks:key==="availmemo"?{notes:KV.availmemo}:key==="history"?{items:KV.history}:key==="car"?{records:KV.car.records}:key==="projects"?{list:KV.projects.list}:key==="tax"?KV.tax:{notes:KV.memo}}
 async function flushKV(key){
   if(key==="car")return flushCar();
   clearTimeout(kvTimer[key]);

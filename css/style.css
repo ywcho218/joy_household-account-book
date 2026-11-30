@@ -503,3 +503,6 @@ dialog#splitDlg{width:min(560px,calc(100vw - 32px))}
   .projlist{grid-template-columns:1fr}
   .splitrow{grid-template-columns:78px minmax(0,1fr) 86px 26px}
 }
+
+.stat input.amemo{font-size:13px;font-weight:400;margin-top:8px;padding:4px 0;color:var(--ink)}
+.stat input.amemo::placeholder{color:var(--muted)}
