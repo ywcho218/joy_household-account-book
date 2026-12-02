@@ -48,7 +48,7 @@ function monthView(m){
     +'<div class="who o"><span class="lb"><i></i>옹우한테 보내줄 돈</span><div class="v" data-bind="sendO"></div><span class="sub">옹 결제 항목 합계</span></div>'
     +'<div class="who d"><span class="lb"><i></i>답니한테 보내줄 돈</span><div class="v" data-bind="sendD"></div><span class="sub">답 결제 항목 합계</span></div></section>';
   var avail='<div class="stat"><label for="top-avail">가용금액 합계</label><input id="top-avail" class="amt" data-top="avail" inputmode="'+AMT_MODE+'" placeholder="0" value="'+fmtIn(d.avail)+'">'
-    +'<span class="hint">올해 1~'+m+'월 비상금 누적 <b data-bind="cumRoom"></b><button type="button" data-act="availauto">자동 입력</button></span>'
+    +'<span class="hint">올해 1~'+m+'월 비상금 누적 <b data-bind="cumRoom"></b></span>'
     +'<input id="top-amemo" class="amemo" data-am="1" autocomplete="off" maxlength="200" placeholder="메모 (이 달에만 표시)" aria-label="가용금액 메모" value="'+esc(KV.availmemo[YEAR+"-"+m]||"")+'"></div>'
     +(hasBaby(m)?'<div class="stat"><label for="top-baby">하꿍이 저축 합계 (25일 기준)</label><input id="top-baby" class="amt" data-top="baby" inputmode="'+AMT_MODE+'" placeholder="0" value="'+fmtIn(d.baby)+'">'
     +'<span class="hint" data-bind="babyHint"></span></div>':"");

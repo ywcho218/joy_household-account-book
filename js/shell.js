@@ -229,12 +229,6 @@ main.addEventListener("click",function(e){
     if(act==="msum"){openSummary(cur);return}
     if(act==="gocal"){calM=cur;calSel=null;location.hash=YEAR+"-calendar";return}
     if(isLocked(YEAR,cur)&&act!=="budget")return;
-    if(act==="availauto"){
-      snapshot(cur+"월 가용금액을 자동 입력했어요.");
-      d.avail=cumRoom(cur);markMeta(cur);
-      var ai2=document.getElementById("top-avail");if(ai2)ai2.value=fmtIn(d.avail);
-      logH(cur+"월 가용금액을 비상금 누적 "+won(d.avail)+"으로 자동 입력");return;
-    }
     if(act==="quick"){quickAdd(b.getAttribute("data-sec"),b.getAttribute("data-l"));return}
     if(act==="paste"){pstOpen(b.getAttribute("data-sec"));return}
     if(act==="sortday"){sortDay(b.getAttribute("data-sec"));return}
