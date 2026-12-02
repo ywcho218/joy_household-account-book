@@ -2,9 +2,9 @@
 /* 기본 상수·전역 상태·공통 함수·합계 계산 */
 
 var YEAR=new Date().getFullYear(), years=[];
-var SECS={income:"수입",saving:"저축",fixed:"고정지출",food:"식비/외식비",living:"생필품비",life:"교통/유류/통신/교육/문화/병원비",joy:"조이현",etc:"기타"};
-var VARS=["food","living","life","joy","etc"];
-var ALL=["income","saving","fixed","food","living","life","joy","etc"];
+var SECS={income:"수입",saving:"저축",fixed:"고정지출",food:"식비/외식비",living:"생필품비",joy:"조이현",life:"교통/유류/통신/교육/문화/병원비",etc:"기타"};
+var VARS=["food","living","joy","life","etc"];
+var ALL=["income","saving","fixed","food","living","joy","life","etc"];
 /* 조이현 항목은 2026년 12월부터 쓴다 */
 function hasJoy(y,m){return y*100+m>=202612}
 function varsFor(m){return VARS.filter(function(k){return k!=="joy"||hasJoy(YEAR,m)})}

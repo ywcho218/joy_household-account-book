@@ -55,7 +55,7 @@ function homeView(){
   var wk=items.slice(0,5).map(function(x){return '<a class="srrow" href="#'+YEAR+'-m'+x.m+'"><span class="srd">'+x.m+'/'+x.d+'</span><span class="srs">'+esc(x.p||"")+'</span><span class="srl">'+esc(x.l)+'</span><span class="srp"></span><span class="sra">'+won(x.a)+'</span></a>'}).join("");
   var wkSec='<section class="card" style="padding:14px"><h3 style="margin-bottom:6px">최근 7일 큰 지출</h3><div class="srlist">'+(wk||'<p class="dim">최근 7일 동안 날짜가 입력된 지출이 없어요.</p>')+'</div></section>';
   /* 카테고리 비중 */
-  var cats=[["fix","고정지출"],["food","식비/외식비"],["living","생필품비"],["life","교통·문화·병원 등"],["joy","조이현"],["etc","기타"]], mx=1;
+  var cats=[["fix","고정지출"],["food","식비/외식비"],["living","생필품비"],["joy","조이현"],["life","교통·문화·병원 등"],["etc","기타"]], mx=1;
   cats.forEach(function(c){mx=Math.max(mx,r[c[0]])});
   var share='<section class="card" style="padding:14px"><h3 style="margin-bottom:8px">카테고리 비중</h3><div class="cmplist">'+cats.map(function(c){
     var v=r[c[0]];
