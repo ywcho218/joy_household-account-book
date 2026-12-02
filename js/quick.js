@@ -128,7 +128,7 @@ function splitClose(){if(splitDlg.close)splitDlg.close();else splitDlg.removeAtt
 function splitOpen(){
   var it=mvItem();if(!it||!isVar(mvRow.sec))return;
   splitRef={sec:mvRow.sec,id:it.id};splitTotal=+it.amt||0;
-  var other=VARS.filter(function(k){return k!==mvRow.sec})[0];
+  var other=varsFor(cur).filter(function(k){return k!==mvRow.sec})[0];
   splitRows=[{sec:mvRow.sec,desc:it.desc||"",amt:splitTotal},{sec:other,desc:it.desc||"",amt:0}];
   mvClose();splitRender();
   if(splitDlg.showModal)splitDlg.showModal();else splitDlg.setAttribute("open","");
@@ -137,7 +137,7 @@ function splitSum(){return splitRows.reduce(function(s,r){return s+(+r.amt||0)},
 function splitRender(){
   document.getElementById("splitInfo").textContent="총 "+won(splitTotal)+"원을 나눠요. 둘째 줄부터 금액을 넣으면 첫째 줄이 자동으로 줄어요.";
   splitBody.innerHTML=splitRows.map(function(r,i){
-    return '<div class="splitrow" data-i="'+i+'"><select data-sf="sec" aria-label="구분">'+VARS.map(function(k){return '<option value="'+k+'"'+(k===r.sec?" selected":"")+'>'+esc(SECS[k].split("/")[0])+'</option>'}).join("")+'</select>'
+    return '<div class="splitrow" data-i="'+i+'"><select data-sf="sec" aria-label="구분">'+varsFor(cur).map(function(k){return '<option value="'+k+'"'+(k===r.sec?" selected":"")+'>'+esc(SECS[k].split("/")[0])+'</option>'}).join("")+'</select>'
       +'<input data-sf="desc" autocomplete="off" aria-label="내용" value="'+esc(r.desc)+'">'
       +'<input class="amt" data-sf="amt" inputmode="'+AMT_MODE+'" aria-label="금액" placeholder="0" value="'+fmtIn(r.amt)+'">'
       +(i>=2?'<button class="del" type="button" data-sdel="'+i+'" aria-label="줄 삭제">×</button>':'<span></span>')+'</div>';

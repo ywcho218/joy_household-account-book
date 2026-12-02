@@ -58,7 +58,7 @@ function monthView(m){
     +'<div class="sheetwrap"><div class="sheet">'
       +'<div class="zone z1">'+cardHTML("income",d)+cardHTML("saving",d)+spend+room+'</div>'
       +'<div class="zone z2">'+cardHTML("fixed",d)+avail+settle+'</div>'
-      +'<div class="z3">'+VARS.map(function(k){return cardHTML(k,d)}).join("")+'</div>'
+      +'<div class="z3">'+varsFor(m).map(function(k){return cardHTML(k,d)}).join("")+'</div>'
     +'</div></div>'+datalistsHTML();
 }
 /* 항목명 자동완성: 올해 입력한 항목명을 많이 쓴 순서로 제안 */
@@ -119,8 +119,8 @@ async function copySection(sec,m){
 }
 function refresh(){
   var r=calc(cur), inc=r.inc, map={};
-  ["inc","sav","fix","food","living","life","etc","exp","room","sendO","sendD"].forEach(function(k){map[k]=won(r[k])});
-  ["sav","fix","food","living","life","etc","exp"].forEach(function(k){map[k+"P"]=pc(r[k],inc)});
+  ["inc","sav","fix","food","living","life","joy","etc","exp","room","sendO","sendD"].forEach(function(k){map[k]=won(r[k])});
+  ["sav","fix","food","living","life","joy","etc","exp"].forEach(function(k){map[k+"P"]=pc(r[k],inc)});
   map.expP=inc>0?"수입의 "+pc(r.exp,inc):"";
   var dpx=findDups(cur);
   map.dupNote=dpx.groups.length?"같은 날 같은 내용·금액이 겹친 항목이 "+dpx.groups.length+"쌍 있어요 (주황색 표시)":"";

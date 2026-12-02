@@ -81,7 +81,7 @@ function mvOpen(row){
   var hasPayer=(sec==="fixed"||v);
   ["mvDay","mvDayLb"].forEach(function(k){document.getElementById(k).hidden=!v});
   ["mvPayer","mvPayerLb"].forEach(function(k){document.getElementById(k).hidden=!hasPayer});
-  mvSecSel.innerHTML=(v?VARS:[sec]).map(function(k){return '<option value="'+k+'"'+(k===sec?" selected":"")+'>'+SECS[k]+'</option>'}).join("");
+  mvSecSel.innerHTML=(v?varsFor(cur):[sec]).map(function(k){return '<option value="'+k+'"'+(k===sec?" selected":"")+'>'+SECS[k]+'</option>'}).join("");
   var o="";for(var m=1;m<=12;m++)o+='<option value="'+m+'"'+(m===cur?" selected":"")+'>'+m+'월'+(isLocked(YEAR,m)?" 🔒":"")+'</option>';
   mvMonSel.innerHTML=o;
   if(mvDlg.showModal)mvDlg.showModal();else mvDlg.setAttribute("open","");
@@ -114,6 +114,7 @@ function mvApply(copy){
   var src=mvItem();if(!src)return;
   var tsec=mvSecSel.value, tm=+mvMonSel.value;
   if(!copy&&tm===cur&&tsec===mvRow.sec){alert("같은 위치예요. 다른 구분이나 달을 골라 주세요.");return}
+  if(tsec==="joy"&&!hasJoy(YEAR,tm)){alert("조이현은 2026년 12월부터 쓸 수 있어요.");return}
   if(isLocked(YEAR,tm)){alert(tm+"월은 잠겨 있어요. 잠금을 풀고 다시 해 주세요.");return}
   var label=itemLabel(mvRow.sec,src), fromS=mvRow.sec, fromM=cur;
   snapshot("항목을 "+(copy?"복사":"이동")+"했어요 ("+tm+"월 "+SECS[tsec]+").");
@@ -145,7 +146,7 @@ function openSummary(m,locked){
   var r=calc(m), pr=m>1?calc(m-1):null;
   var h=sline("수입",won(r.inc))+sline("저축",won(r.sav))+sline("지출",won(r.exp))+sline("비상금 (수입−저축−지출)",won(r.room),r.room<0?"bad":"good");
   if(pr&&(pr.exp||r.exp)){var df=r.exp-pr.exp;h+=sline("전월 대비 지출",(df>0?"▲ ":df<0?"▼ ":"")+won(Math.abs(df)),df>0?"bad":df<0?"good":"")}
-  [["fix","고정지출"],["food","식비/외식비"],["living","생필품비"],["life","교통·문화·병원 등"],["etc","기타"]].forEach(function(c){
+  [["fix","고정지출"],["food","식비/외식비"],["living","생필품비"],["life","교통·문화·병원 등"],["joy","조이현"],["etc","기타"]].forEach(function(c){
     var v=r[c[0]], b=+KV.budgets[c[0]]||0;
     h+=sline(c[1],won(v)+(b?" / 예산 "+won(b):""),b&&v>b?"bad":"");
   });
@@ -165,13 +166,13 @@ document.getElementById("sumClose").addEventListener("click",function(){if(sumDl
 /* ---------- 연간 결산 ---------- */
 function annualView(){
   var rs=[];for(var m=1;m<=12;m++)rs.push(calc(m));
-  var T={inc:0,sav:0,exp:0,fix:0,food:0,living:0,life:0,etc:0};
+  var T={inc:0,sav:0,exp:0,fix:0,food:0,living:0,life:0,joy:0,etc:0};
   rs.forEach(function(r){for(var k in T)T[k]+=r[k]});
   var months=rs.filter(function(r){return r.exp||r.inc}).length||1;
   var room=T.inc-T.sav-T.exp, rate=T.inc?(T.sav/T.inc*100).toFixed(1)+"%":"-";
   function card(k,v,cls,key){return '<div class="kvc'+(key?" key":"")+'"><div class="k">'+k+'</div><div class="v '+(cls||"")+'">'+v+'</div></div>'}
   var cards='<div class="kvgrid">'+card("수입",won(T.inc))+card("지출",won(T.exp))+card("저축",won(T.sav))+card("비상금 합계",won(room),room<0?"neg":"pos",1)+card("저축률",rate)+card("월평균 지출",won(Math.round(T.exp/months)))+'</div>';
-  var cats=[["fix","고정지출"],["food","식비/외식비"],["living","생필품비"],["life","교통·문화·병원 등"],["etc","기타"]], max=1;
+  var cats=[["fix","고정지출"],["food","식비/외식비"],["living","생필품비"],["life","교통·문화·병원 등"],["joy","조이현"],["etc","기타"]], max=1;
   cats.forEach(function(c){max=Math.max(max,T[c[0]])});
   var catRows=cats.map(function(c){
     var v=T[c[0]];

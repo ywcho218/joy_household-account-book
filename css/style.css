@@ -1,19 +1,19 @@
 :root{
   --bg:#F3F5FA; --surface:#FFFFFF; --ink:#1D2542; --muted:#6A7391; --line:#E2E6F0; --soft:#EEF1F8;
-  --accent:#4458CF; --c-fixed:#6B7BDA; --c-food:#F0A068; --c-living:#4DB394; --c-life:#E67A93; --c-etc:#B39AE0;
+  --accent:#4458CF; --c-fixed:#6B7BDA; --c-food:#F0A068; --c-living:#4DB394; --c-life:#E67A93; --c-joy:#5DB7D6; --c-etc:#B39AE0;
   --pos:#23906E; --neg:#D2415A; color-scheme:light;
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#131728; --surface:#1C2137; --ink:#EEF0F8; --muted:#9AA3C2; --line:#2C3354; --soft:#252B47;
-    --accent:#8C9BFF; --c-fixed:#8B99F0; --c-food:#F4B183; --c-living:#6CCBAC; --c-life:#F093A9; --c-etc:#C8B3F0;
+    --accent:#8C9BFF; --c-fixed:#8B99F0; --c-food:#F4B183; --c-living:#6CCBAC; --c-life:#F093A9; --c-joy:#7CCBE6; --c-etc:#C8B3F0;
     --pos:#58D0A6; --neg:#FF7A90; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#131728; --surface:#1C2137; --ink:#EEF0F8; --muted:#9AA3C2; --line:#2C3354; --soft:#252B47;
-  --accent:#8C9BFF; --c-fixed:#8B99F0; --c-food:#F4B183; --c-living:#6CCBAC; --c-life:#F093A9; --c-etc:#C8B3F0;
+  --accent:#8C9BFF; --c-fixed:#8B99F0; --c-food:#F4B183; --c-living:#6CCBAC; --c-life:#F093A9; --c-joy:#7CCBE6; --c-etc:#C8B3F0;
   --pos:#58D0A6; --neg:#FF7A90; color-scheme:dark;
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -106,7 +106,7 @@ svg .empty{fill:var(--muted);font-size:14px}
 .vargrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
 .card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--cc,var(--line));border-radius:14px;padding:12px 14px 10px}
 .sec-income{--cc:var(--ink)} .sec-saving{--cc:var(--pos)} .sec-fixed{--cc:var(--c-fixed)}
-.sec-food{--cc:var(--c-food)} .sec-living{--cc:var(--c-living)} .sec-life{--cc:var(--c-life)} .sec-etc{--cc:var(--c-etc)}
+.sec-food{--cc:var(--c-food)} .sec-living{--cc:var(--c-living)} .sec-life{--cc:var(--c-life)} .sec-joy{--cc:var(--c-joy)} .sec-etc{--cc:var(--c-etc)}
 .card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .card-h h3{font-size:16px;line-height:1.3}
 .add{border:1px dashed var(--line);background:transparent;border-radius:8px;padding:3px 9px;color:var(--muted);cursor:pointer;font-size:13px;white-space:nowrap}
