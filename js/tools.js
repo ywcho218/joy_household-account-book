@@ -146,7 +146,7 @@ function openSummary(m,locked){
   var r=calc(m), pr=m>1?calc(m-1):null;
   var h=sline("수입",won(r.inc))+sline("저축",won(r.sav))+sline("지출",won(r.exp))+sline("비상금 (수입−저축−지출)",won(r.room),r.room<0?"bad":"good");
   if(pr&&(pr.exp||r.exp)){var df=r.exp-pr.exp;h+=sline("전월 대비 지출",(df>0?"▲ ":df<0?"▼ ":"")+won(Math.abs(df)),df>0?"bad":df<0?"good":"")}
-  [["fix","고정지출"],["food","식비/외식비"],["living","생필품비"],["joy","조이현"],["life","교통·문화·병원 등"],["etc","기타"]].forEach(function(c){
+  [["fix","고정지출"],["food","식비/외식비"],["living","생필품비"],["joy","조이현"],["life","생활비"],["etc","기타"]].forEach(function(c){
     var v=r[c[0]], b=+KV.budgets[c[0]]||0;
     h+=sline(c[1],won(v)+(b?" / 예산 "+won(b):""),b&&v>b?"bad":"");
   });
@@ -172,7 +172,7 @@ function annualView(){
   var room=T.inc-T.sav-T.exp, rate=T.inc?(T.sav/T.inc*100).toFixed(1)+"%":"-";
   function card(k,v,cls,key){return '<div class="kvc'+(key?" key":"")+'"><div class="k">'+k+'</div><div class="v '+(cls||"")+'">'+v+'</div></div>'}
   var cards='<div class="kvgrid">'+card("수입",won(T.inc))+card("지출",won(T.exp))+card("저축",won(T.sav))+card("비상금 합계",won(room),room<0?"neg":"pos",1)+card("저축률",rate)+card("월평균 지출",won(Math.round(T.exp/months)))+'</div>';
-  var cats=[["fix","고정지출"],["food","식비/외식비"],["living","생필품비"],["joy","조이현"],["life","교통·문화·병원 등"],["etc","기타"]], max=1;
+  var cats=[["fix","고정지출"],["food","식비/외식비"],["living","생필품비"],["joy","조이현"],["life","생활비"],["etc","기타"]], max=1;
   cats.forEach(function(c){max=Math.max(max,T[c[0]])});
   var catRows=cats.map(function(c){
     var v=T[c[0]];
