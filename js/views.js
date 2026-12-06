@@ -1,7 +1,7 @@
 "use strict";
 /* 월별 비교·검색·메모 화면, 월 화면 밖의 입력/클릭 처리 */
 /* ---------- 카테고리별 월간 비교 ---------- */
-var CMP=[["exp","전체 지출"],["fix","고정지출"],["food","식비/외식비"],["living","생필품비"],["joy","조이현"],["life","생활비"],["etc","기타"],["inc","수입"],["sav","저축"]];
+var CMP=[["exp","전체 지출"],["fix","고정지출"],["food","식비/외식비"],["living","생필품비"],["joy","조이현"],["life","기타 생활비"],["etc","기타"],["inc","수입"],["sav","저축"]];
 var cmpKey="exp";
 function compareView(){
   var rs=[], key=cmpKey, inc=(key==="inc"||key==="sav");
@@ -29,7 +29,7 @@ function compareView(){
       +'<span class="bar"><i class="'+(bud&&v>bud?"over":"")+'" style="width:'+(Math.abs(v)/max*100).toFixed(1)+'%"></i>'+(bud?'<b style="left:'+(bud/max*100).toFixed(1)+'%" title="예산"></b>':"")+'</span>'
       +'<span class="val">'+won(v)+'</span>'+delta+'</div>';
   }).join("");
-  var cols=[["fix","고정"],["food","식비"],["living","생필품"],["joy","조이현"],["life","생활비"],["etc","기타"],["exp","지출 합계"]];
+  var cols=[["fix","고정"],["food","식비"],["living","생필품"],["joy","조이현"],["life","기타 생활비"],["etc","기타"],["exp","지출 합계"]];
   var colMax={};cols.forEach(function(c){var b=0;rs.forEach(function(r,i){if(r[c[0]]>rs[b][c[0]])b=i});colMax[c[0]]=b});
   var thead='<tr><th>월</th>'+cols.map(function(c){return '<th>'+c[1]+'</th>'}).join("")+'</tr>';
   var tbody=rs.map(function(r,i){

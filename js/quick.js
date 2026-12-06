@@ -16,7 +16,7 @@ function withMethod(desc,pay,sp){return (stripMethod(desc)+(pay?" @"+pay:"")+(sp
 function qlineHTML(){
   return '<form class="qline" data-qline="1"><input class="qline-in" name="q" autocomplete="off" placeholder="한 줄로 입력: 스타벅스 5500 어제 답" aria-label="한 줄 빠른 입력">'
     +'<button class="btn primary" type="submit">추가</button></form>'
-    +'<div class="qhelp">날짜(오늘·어제·10/5·5일) · 결제자(옹·답) · 결제수단(신용·체크·현금)을 같이 쓸 수 있어요. 예) 점심 9000 옹 신용 / 3만5천 주유 어제</div>';
+    +'<div class="qhelp">날짜(오늘·어제·10/5·5일) · 결제자(옹·답, 없으면 옹) · 결제수단(신용·체크·현금) · 카드(식비·생필품·조이현·기타 생활비·기타)를 같이 쓸 수 있어요. 예) 점심 9000 답 신용 / 3만5천 주유 어제 기타 생활비</div>';
 }
 /* "5500", "5,500원", "3만", "1.5만", "3만5천" 같은 금액 읽기. 못 읽으면 null */
 function parseKoAmount(tok){
@@ -55,7 +55,8 @@ function quickGuessSection(desc){
   return found||"etc";
 }
 function parseQuick(text){
-  var toks=String(text||"").trim().split(/\s+/).filter(Boolean);
+  /* "기타 생활비"는 한 덩어리로 본다 ("기타"와 구분) */
+  var toks=String(text||"").trim().replace(/기타\s*생활비/g,"생활비").split(/\s+/).filter(Boolean);
   if(!toks.length)return {error:"입력할 내용이 없어요."};
   var today=new Date();today=new Date(today.getFullYear(),today.getMonth(),today.getDate());
   var date=null, payer="", pay="", sp="", hint="", rest=[], used={};
@@ -91,12 +92,14 @@ function parseQuick(text){
     else if(tok==="식비"||tok==="외식비")hint="food";
     else if(tok==="생필품"||tok==="생필품비")hint="living";
     else if(tok==="기타")hint="etc";
+    else if(tok==="조이현")hint="joy";
+    else if(tok==="생활비"||tok==="기타생활비")hint="life";
     else rest.push(tok);
   });
   var desc=rest.join(" ").trim();
   if(!desc)return {error:"내용을 찾지 못했어요. 예) 스타벅스 5500"};
   desc=withMethod(desc,pay,sp);
-  return {desc:desc,amt:amt,date:date||today,payer:payer,section:hint||quickGuessSection(desc)};
+  return {desc:desc,amt:amt,date:date||today,payer:payer||"옹",section:hint||quickGuessSection(desc)};
 }
 function quickEntry(text){
   var p=parseQuick(text);
@@ -104,7 +107,9 @@ function quickEntry(text){
   var y=p.date.getFullYear(), m=p.date.getMonth()+1, d=p.date.getDate();
   if(y!==YEAR)return {error:y+"년 날짜예요. 연도 선택을 "+y+"년으로 바꾼 뒤 입력해 주세요."};
   if(isLocked(YEAR,m))return {error:m+"월은 잠겨 있어요. 잠금을 풀고 입력해 주세요."};
-  var sec=p.section, dl=S.months[m][sec];
+  var sec=p.section;
+  if(sec==="joy"&&!hasJoy(YEAR,m))return {error:"조이현은 2026년 12월부터 쓸 수 있어요. 날짜를 12월로 해 주세요."};
+  var dl=S.months[m][sec];
   snapshot(won(p.amt)+"원 "+stripMethod(p.desc)+" → "+SECS[sec].split("/")[0]+" ("+m+"/"+d+")에 추가했어요.");
   var it=mkItem(m,sec,{desc:p.desc,amt:p.amt,payer:p.payer,day:d+"일",order:dl.length});
   dl.push(it);markDirty(it.id);
