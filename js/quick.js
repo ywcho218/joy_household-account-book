@@ -33,7 +33,8 @@ function parseKoAmount(tok){
 }
 var QK_WORDS={
   food:["식비","외식","점심","저녁","아침","야식","커피","카페","스타벅스","투썸","메가","이디야","빽다방","배민","배달","요기요","치킨","피자","햄버거","맥도날드","버거킹","롯데리아","김밥","분식","국밥","족발","삼겹","고기","술","맥주","회식","식당","빵","베이커리","디저트","간식","과자","아이스크림","편의점","도시락","마라","초밥","파스타","쌀국수","반찬"],
-  living:["생필품","마트","이마트","홈플러스","코스트코","다이소","쿠팡","올리브영","세제","휴지","샴푸","화장품","기저귀","분유","물티슈","청소","주방","욕실","수건","건전지","가구","인테리어"],
+  living:["생필품","마트","이마트","홈플러스","코스트코","다이소","쿠팡","올리브영","세제","휴지","샴푸","화장품","물티슈","청소","주방","욕실","수건","건전지","가구","인테리어"],
+  joy:["하꿍이","기저귀","분유"],
   life:["교통","주유","주차","톨게이트","하이패스","택시","버스","지하철","기차","ktx","통신","핸드폰","인터넷","병원","약국","의원","치과","한의원","진료","교육","학원","강의","영화","공연","넷플릭스","유튜브","구독","여행","숙소","호텔","항공","책"]
 };
 /* 내용으로 어느 카드에 넣을지 추측: 이전에 같은 내용을 넣은 곳 → 이전 내용이 들어 있으면 → 키워드 → 기타 */
@@ -99,7 +100,7 @@ function parseQuick(text){
   var desc=rest.join(" ").trim();
   if(!desc)return {error:"내용을 찾지 못했어요. 예) 스타벅스 5500"};
   desc=withMethod(desc,pay,sp);
-  return {desc:desc,amt:amt,date:date||today,payer:payer||"옹",section:hint||quickGuessSection(desc)};
+  return {desc:desc,amt:amt,date:date||today,payer:payer||"옹",section:hint||quickGuessSection(desc),guessed:!hint};
 }
 function quickEntry(text){
   var p=parseQuick(text);
@@ -108,6 +109,8 @@ function quickEntry(text){
   if(y!==YEAR)return {error:y+"년 날짜예요. 연도 선택을 "+y+"년으로 바꾼 뒤 입력해 주세요."};
   if(isLocked(YEAR,m))return {error:m+"월은 잠겨 있어요. 잠금을 풀고 입력해 주세요."};
   var sec=p.section;
+  /* 추측으로 정해진 조이현이 12월 이전 날짜면 생필품비로 보낸다 */
+  if(sec==="joy"&&p.guessed&&!hasJoy(YEAR,m))sec="living";
   if(sec==="joy"&&!hasJoy(YEAR,m))return {error:"조이현은 2026년 12월부터 쓸 수 있어요. 날짜를 12월로 해 주세요."};
   var dl=S.months[m][sec];
   snapshot(won(p.amt)+"원 "+stripMethod(p.desc)+" → "+SECS[sec].split("/")[0]+" ("+m+"/"+d+")에 추가했어요.");
