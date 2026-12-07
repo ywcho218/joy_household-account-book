@@ -196,7 +196,7 @@ function annualView(){
   }).join("")+'</div>':'<p class="dim">내용에 <b>#카페</b>, <b>#배달</b>처럼 #태그를 붙이면 여기에 모아서 보여요. 항목 ⋯ 메뉴에서 태그를 골라 붙일 수도 있어요.</p>')+'</section>';
   return '<div class="pagehead"><div><h1>'+YEAR+'년 연간 결산</h1></div></div>'+cards
     +'<section class="card" style="padding:14px"><h3 style="margin-bottom:8px">카테고리별 지출</h3><div class="cmplist">'+catRows+'</div>'+baby+'</section>'
-    +tagSec
+    +""
     +'<section class="card" style="padding:14px;margin-top:14px"><h3 style="margin-bottom:6px">가장 큰 지출 TOP 10</h3><div class="srlist">'+(top||'<p class="dim">아직 없어요.</p>')+'</div></section>'
     +'<section class="card" style="padding:14px;margin-top:14px"><h3 style="margin-bottom:6px">가장 많이 쓴 곳 TOP 10 (내용 기준 합계)</h3><div class="srlist">'+(vtop||'<p class="dim">아직 없어요.</p>')+'</div></section>';
 }

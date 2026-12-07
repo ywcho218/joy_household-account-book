@@ -27,8 +27,8 @@ function cardHTML(sec,d){
     ?'<span>합계</span><span data-bind="inc"></span>'
     :'<span>합계</span><span><span class="pct" data-bind="'+k+'P"></span><span data-bind="'+k+'"></span></span>';
   var copyBtn=(sec==="income"||sec==="saving"||sec==="fixed")?'<button class="add" type="button" data-act="copysec" data-sec="'+sec+'" title="전월 '+SECS[sec]+'을(를) 이번 달로 복사">전월 복사</button>':"";
-  var tplBtn=(sec==="income"||sec==="saving"||sec==="fixed")?'<button class="add" type="button" data-act="tpl" data-sec="'+sec+'" title="매달 반복되는 항목을 템플릿으로 저장·적용">템플릿</button>':"";
-  var budBtn=isVar(sec)?'<button class="add" type="button" data-act="budget" data-sec="'+sec+'" title="월 예산 설정">예산</button>':"";
+  var tplBtn=false?'<button class="add" type="button" data-act="tpl" data-sec="'+sec+'" title="매달 반복되는 항목을 템플릿으로 저장·적용">템플릿</button>':"";
+  var budBtn=false?'<button class="add" type="button" data-act="budget" data-sec="'+sec+'" title="월 예산 설정">예산</button>':"";
   var varBtns=isVar(sec)?'<button class="add" type="button" data-act="paste" data-sec="'+sec+'" title="여러 줄을 한 번에 붙여넣기">붙여넣기</button><button class="add" type="button" data-act="sortday" data-sec="'+sec+'" title="날짜순으로 정렬">날짜순</button>':"";
   return '<section class="card sec-'+sec+'"><div class="card-h"><h3>'+SECS[sec]+'</h3><span class="card-btns">'+copyBtn+tplBtn+varBtns+budBtn+'<button class="add" type="button" data-act="add" data-sec="'+sec+'">+ 추가</button></span></div>'
     +(isVar(sec)?quickHTML(sec):"")
